@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Fake Earbuds AI - Home</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-icon">🎧</div>
+
+        <div>
+            Fake Earbuds
+            <span>AI</span>
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a
+            href="/"
+            class="active"
+        >
+            Home
+        </a>
+
+        <a href="/about">
+            About
+        </a>
+
+        <a href="/features">
+            Features
+        </a>
+
+        <a href="/detection">
+            Detection
+        </a>
+
+        <a
+            href="/detection"
+            class="nav-button"
+        >
+            AI Detection
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<section class="hero">
+
+
+    <div>
+
+        <h1>
+
+            Detect
+
+            <span class="gradient">
+                Fake Earbuds
+            </span>
+
+            With AI
+
+        </h1>
+
+
+        <p>
+
+            Welcome to Fake Earbuds Detection AI.
+            Upload a picture or use your camera
+            to check whether your earbuds are
+            original or fake.
+
+        </p>
+
+
+        <br><br>
+
+
+        <a
+            href="/detection"
+            class="btn detect-btn"
+            style="text-decoration:none;"
+        >
+
+            🔎 Start Detection
+
+        </a>
+
+    </div>
+
+
+
+    <div class="hero-image">
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='images/headphones.png'
+            ) }}"
+            alt="Colorful Headphones"
+        >
+
+    </div>
+
+
+</section>
+
+
+
+<div class="container">
+
+
+    <h2 class="page-title">
+
+        Smart
+        <span class="gradient">
+            Detection
+        </span>
+
+    </h2>
+
+
+    <p class="page-subtitle">
+
+        An AI based system designed to help
+        identify fake and original earbuds
+        using image analysis.
+
+    </p>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Powered
+            </h3>
+
+            <p>
+                Machine learning technology
+                analyzes your earbuds image
+                and generates a prediction.
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                📷
+            </div>
+
+            <h3>
+                Camera Detection
+            </h3>
+
+            <p>
+                Capture an image directly using
+                your laptop or mobile camera.
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                📊
+            </div>
+
+            <h3>
+                Confidence Score
+            </h3>
+
+            <p>
+                View the confidence percentage
+                of the AI prediction.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<footer>
+
+    🎧 Fake Earbuds Detection AI
+    <br><br>
+    AI / Machine Learning College Project • 2026
+
+</footer>
+
+
+</body>
+
+</html>

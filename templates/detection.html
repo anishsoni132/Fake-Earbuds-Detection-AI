@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Detection - Fake Earbuds</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-icon">🎧</div>
+
+        <div>
+            Fake Earbuds
+            <span>AI</span>
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/about">
+            About
+        </a>
+
+        <a href="/features">
+            Features
+        </a>
+
+        <a
+            href="/detection"
+            class="active"
+        >
+            Detection
+        </a>
+
+    </div>
+
+
+    <a
+        href="/"
+        class="nav-button"
+    >
+        Home
+    </a>
+
+</nav>
+
+
+
+<div class="container">
+
+
+    <h1 class="page-title">
+
+        AI
+
+        <span class="gradient">
+            Detection
+        </span>
+
+    </h1>
+
+
+    <p class="page-subtitle">
+
+        Upload an earbuds image or use your
+        camera to check whether the product
+        is Fake or Original.
+
+    </p>
+
+
+
+    {% if error %}
+
+    <div class="error">
+
+        ⚠️ {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+
+    <form
+        action="/predict"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+
+        <div class="detection-card">
+
+
+            <!-- UPLOAD -->
+
+            <div class="detection-section">
+
+
+                <div class="icon-circle">
+                    📤
+                </div>
+
+
+                <h2>
+                    Upload Image
+                </h2>
+
+
+                <p>
+
+                    Select an image of your
+                    earbuds from your device.
+
+                </p>
+
+
+                <input
+                    type="file"
+                    name="image"
+                    id="imageInput"
+                    accept="image/*"
+                    hidden
+                >
+
+
+                <button
+                    type="button"
+                    class="btn upload-btn"
+                    onclick="chooseImage()"
+                >
+
+                    📁 Choose Image
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- CAMERA -->
+
+            <div class="detection-section">
+
+
+                <div class="icon-circle">
+                    📷
+                </div>
+
+
+                <h2>
+                    Camera
+                </h2>
+
+
+                <p>
+
+                    Capture a new photo using
+                    your device camera.
+
+                </p>
+
+
+                <button
+                    type="button"
+                    class="btn camera-btn"
+                    onclick="openCamera()"
+                >
+
+                    📷 Open Camera
+
+                </button>
+
+
+                <div id="cameraBox">
+
+
+                    <video
+                        id="camera"
+                        autoplay
+                        playsinline
+                    ></video>
+
+
+                    <div class="camera-buttons">
+
+
+                        <button
+                            type="button"
+                            class="capture"
+                            onclick="captureImage()"
+                        >
+
+                            📸 Capture
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="close"
+                            onclick="closeCamera()"
+                        >
+
+                            ✕ Close
+
+                        </button>
+
+
+                    </div>
+
+
+                    <canvas
+                        id="canvas"
+                        style="display:none;"
+                    ></canvas>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PREVIEW -->
+
+            <div class="detection-section">
+
+
+                <h2>
+                    Image Preview
+                </h2>
+
+
+                <br>
+
+
+                <div class="preview">
+
+
+                    <div
+                        class="placeholder"
+                        id="placeholder"
+                    >
+
+                        🖼️
+
+                        <br><br>
+
+                        Selected image
+                        will appear here
+
+                    </div>
+
+
+                    <img
+                        id="previewImage"
+                        alt="Preview"
+                    >
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn detect-btn"
+                >
+
+                    🔎 DETECT NOW
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </form>
+
+
+
+    <!-- RESULT -->
+
+    {% if prediction %}
+
+    <div
+        class="result"
+        style="
+            max-width:1100px;
+            margin:25px auto;
+        "
+    >
+
+
+        <div class="result-small">
+
+            AI ANALYSIS RESULT
+
+        </div>
+
+
+        <div
+            class="
+                result-title
+                {% if 'FAKE' in prediction|upper %}
+                    fake
+                {% else %}
+                    original
+                {% endif %}
+            "
+        >
+
+            {% if 'FAKE' in prediction|upper %}
+
+                ❌ {{ prediction }}
+
+            {% else %}
+
+                ✅ {{ prediction }}
+
+            {% endif %}
+
+        </div>
+
+
+        {% if confidence %}
+
+        <div class="confidence">
+
+            AI Confidence
+
+            <strong id="confidenceValue">
+
+                {{ confidence }}
+
+            </strong>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="confidenceBar"
+            ></div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+
+<footer>
+
+    🎧 Fake Earbuds Detection AI
+
+    <br><br>
+
+    AI / Machine Learning College Project • 2026
+
+</footer>
+
+
+
+<script>
+
+
+let stream = null;
+
+
+const imageInput =
+    document.getElementById(
+        "imageInput"
+    );
+
+
+const previewImage =
+    document.getElementById(
+        "previewImage"
+    );
+
+
+const placeholder =
+    document.getElementById(
+        "placeholder"
+    );
+
+
+const cameraBox =
+    document.getElementById(
+        "cameraBox"
+    );
+
+
+const camera =
+    document.getElementById(
+        "camera"
+    );
+
+
+const canvas =
+    document.getElementById(
+        "canvas"
+    );
+
+
+
+/* ================= IMAGE ================= */
+
+function chooseImage() {
+
+    imageInput.click();
+
+}
+
+
+imageInput.addEventListener(
+    "change",
+    function() {
+
+
+        const file =
+            this.files[0];
+
+
+        if (!file) {
+            return;
+        }
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function(event) {
+
+
+                previewImage.src =
+                    event.target.result;
+
+
+                previewImage.style.display =
+                    "block";
+
+
+                placeholder.style.display =
+                    "none";
+
+            };
+
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+
+/* ================= CAMERA ================= */
+
+async function openCamera() {
+
+
+    if (
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+    ) {
+
+        alert(
+            "Your browser does not support camera access."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+
+        stream =
+            await navigator.mediaDevices
+            .getUserMedia({
+
+                video: {
+                    facingMode: "environment"
+                },
+
+                audio: false
+
+            });
+
+
+        camera.srcObject =
+            stream;
+
+
+        cameraBox.style.display =
+            "block";
+
+
+    }
+
+    catch(error) {
+
+
+        console.error(error);
+
+
+        alert(
+            "Camera permission allow karein."
+        );
+
+    }
+
+}
+
+
+
+/* ================= CAPTURE ================= */
+
+function captureImage() {
+
+
+    if (!stream) {
+
+        alert(
+            "Pehle camera open karein."
+        );
+
+        return;
+
+    }
+
+
+    canvas.width =
+        camera.videoWidth;
+
+
+    canvas.height =
+        camera.videoHeight;
+
+
+    const context =
+        canvas.getContext("2d");
+
+
+    context.drawImage(
+
+        camera,
+
+        0,
+        0,
+
+        canvas.width,
+        canvas.height
+
+    );
+
+
+    canvas.toBlob(
+        function(blob) {
+
+
+            const file =
+                new File(
+
+                    [blob],
+
+                    "camera_capture.png",
+
+                    {
+                        type:
+                            "image/png"
+                    }
+
+                );
+
+
+            const dataTransfer =
+                new DataTransfer();
+
+
+            dataTransfer.items.add(file);
+
+
+            imageInput.files =
+                dataTransfer.files;
+
+
+            previewImage.src =
+                URL.createObjectURL(blob);
+
+
+            previewImage.style.display =
+                "block";
+
+
+            placeholder.style.display =
+                "none";
+
+
+            closeCamera();
+
+        },
+
+        "image/png"
+
+    );
+
+}
+
+
+
+/* ================= CLOSE CAMERA ================= */
+
+function closeCamera() {
+
+
+    if (stream) {
+
+
+        stream
+            .getTracks()
+            .forEach(
+                function(track) {
+
+                    track.stop();
+
+                }
+            );
+
+
+        stream = null;
+
+    }
+
+
+    camera.srcObject =
+        null;
+
+
+    cameraBox.style.display =
+        "none";
+
+}
+
+
+
+/* ================= CONFIDENCE ================= */
+
+window.addEventListener(
+    "load",
+    function() {
+
+
+        const confidenceValue =
+            document.getElementById(
+                "confidenceValue"
+            );
+
+
+        const confidenceBar =
+            document.getElementById(
+                "confidenceBar"
+            );
+
+
+        if (
+            !confidenceValue ||
+            !confidenceBar
+        ) {
+
+            return;
+
+        }
+
+
+        let value =
+            parseFloat(
+                confidenceValue.innerText
+            );
+
+
+        if (isNaN(value)) {
+
+            return;
+
+        }
+
+
+        value =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    value
+                )
+            );
+
+
+        confidenceBar.style.width =
+            value + "%";
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>
